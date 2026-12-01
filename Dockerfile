@@ -1,15 +1,4 @@
-# ---------- Stage 1: build frontend assets (Vite) ----------
-# Build: 2026-12-01
-FROM node:22-alpine AS frontend
-WORKDIR /app
-COPY package.json package-lock.json ./
-RUN npm ci --ignore-scripts=false
-COPY vite.config.js ./
-COPY resources ./resources
-COPY public/index.php ./public/index.php
-RUN npm run build
-
-# ---------- Stage 2: PHP / Apache runtime ----------
+# ---------- PHP / Apache runtime ----------
 FROM php:8.3-apache
 # System dependencies & PHP extensions
 RUN apt-get update && apt-get install -y \
@@ -37,10 +26,8 @@ WORKDIR /var/www/html
 # Copy composer files first for layer caching
 COPY composer.json composer.lock ./
 RUN composer install --no-dev --optimize-autoloader --no-scripts --no-interaction
-# Copy application source
+# Copy application source (includes pre-built public/build)
 COPY . .
-# Frontend assets from the node stage
-COPY --from=frontend /app/public/build ./public/build
 # Finish composer scripts & permissions
 RUN composer dump-autoload --optimize --no-dev \
     && mkdir -p storage/framework/sessions storage/framework/views storage/framework/cache bootstrap/cache \

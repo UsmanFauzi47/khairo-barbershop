@@ -14,7 +14,8 @@
 /.zed
 /auth.json
 /node_modules
-/public/build
+/public/build/assets/*.js
+# /public/build — CSS and fonts committed for Railway deploy
 /public/fonts-manifest.dev.json
 /public/hot
 /public/storage
