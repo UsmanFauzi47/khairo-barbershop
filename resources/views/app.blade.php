@@ -815,6 +815,7 @@
       state.user = user;
       localStorage.setItem('khairo_token', token);
       document.getElementById('app-header').classList.remove('hidden');
+      document.querySelector('main').classList.replace('pt-5', 'pt-20');
       document.getElementById('role-pill').textContent = user.role.toUpperCase();
 
       if (user.role === 'admin' || user.role === 'barber') {
@@ -846,6 +847,7 @@
       state.user = null;
       localStorage.removeItem('khairo_token');
       document.getElementById('app-header').classList.add('hidden');
+      document.querySelector('main').classList.replace('pt-20', 'pt-5');
       document.getElementById('bottom-nav').classList.add('hidden');
       go('auth');
       showToast('Anda telah keluar');
