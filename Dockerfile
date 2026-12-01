@@ -1,4 +1,5 @@
 # ---------- Stage 1: build frontend assets (Vite) ----------
+# Build: 2026-12-01
 FROM node:22-alpine AS frontend
 WORKDIR /app
 COPY package.json package-lock.json ./
