@@ -56,20 +56,21 @@
   <!-- Toast -->
   <div id="toast" class="hidden fixed top-5 left-1/2 -translate-x-1/2 z-50 bg-[#221F1D] border border-[#D98A5F]/60 text-[#F5EFE6] px-5 py-3 rounded-2xl text-sm font-semibold shadow-2xl"></div>
 
-  <!-- Top Desktop/Mobile App Header (shown when logged in) -->
+  <!-- Top Header (shown when logged in) -->
+  <!-- Mobile: slim bar h-12 logo+nama+role only. Desktop: h-16 full nav. -->
   <header id="app-header" class="hidden sticky top-0 z-30 bg-[#131211]/90 backdrop-blur-md border-b border-[#2A2623]">
-    <div class="max-w-5xl mx-auto px-4 md:px-6 h-16 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-xl bg-[#1E1B18] border border-[#38322D] p-1 flex items-center justify-center shrink-0">
+    <div class="max-w-5xl mx-auto px-4 md:px-6 h-12 md:h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5">
+        <div class="w-7 h-7 md:w-9 md:h-9 rounded-xl bg-[#1E1B18] border border-[#38322D] p-1 flex items-center justify-center shrink-0">
           <img src="khairo_logo.png" alt="Khairo" class="w-full h-full object-contain">
         </div>
         <div>
-          <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#D98A5F]">Home Service</div>
-          <div class="font-syne font-bold text-sm md:text-base tracking-tight text-white">KHAIRO BARBERSHOP</div>
+          <div class="text-[9px] md:text-[10px] font-bold uppercase tracking-[0.2em] text-[#D98A5F]">Home Service</div>
+          <div class="font-syne font-bold text-xs md:text-base tracking-tight text-white">KHAIRO BARBERSHOP</div>
         </div>
       </div>
 
-      <!-- Desktop Nav Links -->
+      <!-- Desktop Nav Links only -->
       <nav id="desktop-nav" class="hidden md:flex items-center gap-2">
         <button onclick="go('home')" id="dtab-home" class="px-4 py-2 rounded-xl text-sm font-semibold transition text-[#D98A5F] bg-[#221F1D]">Beranda</button>
         <button onclick="go('barber')" id="dtab-barber" class="px-4 py-2 rounded-xl text-sm font-semibold transition text-[#9C948A] hover:text-white">Kapster & Model</button>
@@ -77,18 +78,18 @@
         <button onclick="go('profile')" id="dtab-profile" class="px-4 py-2 rounded-xl text-sm font-semibold transition text-[#9C948A] hover:text-white">Akun</button>
       </nav>
 
-      <div class="flex items-center gap-2.5">
+      <div class="flex items-center gap-2">
         <span id="header-area-badge" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#1E1B18] border border-[#2E2A26] text-xs text-[#D6CEC2]">
           <svg class="w-3.5 h-3.5 text-[#D98A5F]" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/></svg>
           <span id="header-area-text">Karang Tengah</span>
         </span>
-        <span id="role-pill" class="px-2.5 py-1 rounded-lg bg-[#D98A5F]/15 border border-[#D98A5F]/30 text-[#D98A5F] text-[10px] font-bold uppercase tracking-wider">GUEST</span>
+        <span id="role-pill" class="px-2 py-1 md:px-2.5 rounded-lg bg-[#D98A5F]/15 border border-[#D98A5F]/30 text-[#D98A5F] text-[9px] md:text-[10px] font-bold uppercase tracking-wider">GUEST</span>
       </div>
     </div>
   </header>
 
   <!-- Main Container -->
-  <main class="max-w-5xl mx-auto px-4 md:px-6 pt-5 pb-28 md:pb-14">
+  <main class="max-w-5xl mx-auto px-4 md:px-6 pt-5 pb-28 md:pb-14" id="main-container">
 
     <!-- ═══════════════════════════════════════
          SCREEN 0: AUTH (LOGIN / REGISTER)
@@ -815,7 +816,9 @@
       state.user = user;
       localStorage.setItem('khairo_token', token);
       document.getElementById('app-header').classList.remove('hidden');
-      document.querySelector('main').classList.replace('pt-5', 'pt-20');
+      document.querySelector('main').classList.replace('pt-5', 'pt-14');
+      document.querySelector('main').classList.replace('pt-20', 'pt-14');
+      document.querySelector('main').classList.add('md:pt-20');
       document.getElementById('role-pill').textContent = user.role.toUpperCase();
 
       if (user.role === 'admin' || user.role === 'barber') {
@@ -847,7 +850,8 @@
       state.user = null;
       localStorage.removeItem('khairo_token');
       document.getElementById('app-header').classList.add('hidden');
-      document.querySelector('main').classList.replace('pt-20', 'pt-5');
+      document.querySelector('main').classList.remove('pt-14', 'md:pt-20');
+      document.querySelector('main').classList.add('pt-5');
       document.getElementById('bottom-nav').classList.add('hidden');
       go('auth');
       showToast('Anda telah keluar');
