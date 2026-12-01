@@ -528,24 +528,24 @@
       </div>
 
       <!-- Stats -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div class="bg-[#1C1A17] border border-[#2E2A26] rounded-2xl p-5">
-          <div class="text-xs text-[#9C948A] mb-1">Omset Hari Ini</div>
-          <div id="stat-revenue" class="font-syne text-2xl font-bold text-[#D98A5F]">Rp 0</div>
+      <div class="grid grid-cols-3 gap-3">
+        <div class="bg-[#1C1A17] border border-[#2E2A26] rounded-2xl p-3.5">
+          <div class="text-[10px] text-[#9C948A] mb-1">Omset Hari Ini</div>
+          <div id="stat-revenue" class="font-syne text-base font-bold text-[#D98A5F]">Rp 0</div>
         </div>
-        <div class="bg-[#1C1A17] border border-[#2E2A26] rounded-2xl p-5">
-          <div class="text-xs text-[#9C948A] mb-1">Order Aktif</div>
-          <div id="stat-active" class="font-syne text-2xl font-bold text-white">0</div>
+        <div class="bg-[#1C1A17] border border-[#2E2A26] rounded-2xl p-3.5">
+          <div class="text-[10px] text-[#9C948A] mb-1">Order Aktif</div>
+          <div id="stat-active" class="font-syne text-base font-bold text-white">0</div>
         </div>
-        <div class="bg-[#1C1A17] border border-[#2E2A26] rounded-2xl p-5">
-          <div class="text-xs text-[#9C948A] mb-1">Kapster Ready</div>
-          <div id="stat-ready" class="font-syne text-2xl font-bold text-[#5EEAD4]">0</div>
+        <div class="bg-[#1C1A17] border border-[#2E2A26] rounded-2xl p-3.5">
+          <div class="text-[10px] text-[#9C948A] mb-1">Kapster Ready</div>
+          <div id="stat-ready" class="font-syne text-base font-bold text-[#5EEAD4]">0</div>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div class="grid grid-cols-1 gap-6 items-start">
         <!-- Left: Shipping Settings + Barber Status + Add Portfolio -->
-        <div class="lg:col-span-5 space-y-5">
+        <div class="space-y-5">
           <!-- Custom Ongkir Form -->
           <div class="bg-[#1C1A17] border border-[#2E2A26] rounded-3xl p-5 space-y-3.5">
             <div class="font-syne text-base font-bold text-white">Pengaturan Ongkir & Area Store</div>
@@ -593,7 +593,7 @@
         </div>
 
         <!-- Right: Orders -->
-        <div class="lg:col-span-7 bg-[#1C1A17] border border-[#2E2A26] rounded-3xl p-5 space-y-3.5">
+        <div class="bg-[#1C1A17] border border-[#2E2A26] rounded-3xl p-5 space-y-3.5">
           <div class="font-syne text-base font-bold text-white">Pesanan Home Service Masuk</div>
           <div id="admin-bookings-list" class="space-y-3"></div>
         </div>
@@ -603,7 +603,7 @@
   </main>
 
   <!-- Mobile Bottom Navigation (visible on mobile for customer only) -->
-  <nav id="bottom-nav" class="hidden md:hidden fixed bottom-0 inset-x-0 z-30 h-16 bg-[#131211]/95 backdrop-blur-md border-t border-[#2A2623] flex items-center justify-around px-2">
+  <nav id="bottom-nav" style="display:none" class="fixed bottom-0 inset-x-0 z-30 h-16 bg-[#131211]/95 backdrop-blur-md border-t border-[#2A2623] flex items-center justify-around px-2">
     <button onclick="go('home')" id="tab-home" class="flex flex-col items-center gap-1 text-[#D98A5F] text-[11px] font-semibold px-3 py-1">
       <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
       <span>Beranda</span>
@@ -826,14 +826,14 @@
       document.getElementById('role-pill').textContent = user.role.toUpperCase();
 
       if (user.role === 'admin' || user.role === 'barber') {
-        document.getElementById('desktop-nav').classList.add('hidden');
-        document.getElementById('bottom-nav').classList.add('hidden');
+        document.getElementById('desktop-nav').style.display = 'none';
+        document.getElementById('bottom-nav').style.display = 'none';
         document.getElementById('admin-welcome').textContent = user.name;
         go('admin');
         await loadAdminDashboard();
       } else {
-        document.getElementById('desktop-nav').classList.remove('hidden');
-        document.getElementById('bottom-nav').classList.remove('hidden');
+        if (window.innerWidth >= 768) document.getElementById('desktop-nav').style.display = 'flex';
+        document.getElementById('bottom-nav').style.display = 'flex';
         document.getElementById('home-greeting').textContent = `Halo, ${user.name.split(' ')[0]}.`;
         document.getElementById('input-name').value = user.name || '';
         document.getElementById('input-phone').value = user.phone || '';
@@ -857,7 +857,7 @@
       document.querySelector('main').classList.remove('pt-14', 'md:pt-20');
       document.querySelector('main').classList.add('pt-5');
       document.getElementById('desktop-nav').style.display = 'none';
-      document.getElementById('bottom-nav').classList.add('hidden');
+      document.getElementById('bottom-nav').style.display = 'none';
       go('auth');
       showToast('Anda telah keluar');
     }
