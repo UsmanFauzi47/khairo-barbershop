@@ -71,7 +71,7 @@
       </div>
 
       <!-- Desktop Nav Links only -->
-      <nav id="desktop-nav" class="hidden md:flex items-center gap-2">
+      <nav id="desktop-nav" style="display:none" class="items-center gap-2">
         <button onclick="go('home')" id="dtab-home" class="px-4 py-2 rounded-xl text-sm font-semibold transition text-[#D98A5F] bg-[#221F1D]">Beranda</button>
         <button onclick="go('barber')" id="dtab-barber" class="px-4 py-2 rounded-xl text-sm font-semibold transition text-[#9C948A] hover:text-white">Kapster & Model</button>
         <button onclick="go('tracking')" id="dtab-tracking" class="px-4 py-2 rounded-xl text-sm font-semibold transition text-[#9C948A] hover:text-white">Aktivitas</button>
@@ -819,6 +819,10 @@
       document.querySelector('main').classList.replace('pt-5', 'pt-14');
       document.querySelector('main').classList.replace('pt-20', 'pt-14');
       document.querySelector('main').classList.add('md:pt-20');
+      // Show desktop nav only on wide screens
+      if (window.innerWidth >= 768) {
+        document.getElementById('desktop-nav').style.display = 'flex';
+      }
       document.getElementById('role-pill').textContent = user.role.toUpperCase();
 
       if (user.role === 'admin' || user.role === 'barber') {
@@ -852,6 +856,7 @@
       document.getElementById('app-header').classList.add('hidden');
       document.querySelector('main').classList.remove('pt-14', 'md:pt-20');
       document.querySelector('main').classList.add('pt-5');
+      document.getElementById('desktop-nav').style.display = 'none';
       document.getElementById('bottom-nav').classList.add('hidden');
       go('auth');
       showToast('Anda telah keluar');
