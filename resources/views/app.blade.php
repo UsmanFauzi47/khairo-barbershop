@@ -58,7 +58,7 @@
 
   <!-- Top Header (shown when logged in) -->
   <!-- Mobile: slim bar h-12 logo+nama+role only. Desktop: h-16 full nav. -->
-  <header id="app-header" class="hidden sticky top-0 z-30 bg-[#131211]/90 backdrop-blur-md border-b border-[#2A2623]">
+  <header id="app-header" class="hidden sticky top-0 z-30 bg-[#131211] md:bg-[#131211]/90 md:backdrop-blur-md border-b border-[#2A2623]">
     <div class="max-w-5xl mx-auto px-4 md:px-6 h-12 md:h-16 flex items-center justify-between gap-4">
       <div class="flex items-center gap-2.5">
         <div class="w-7 h-7 md:w-9 md:h-9 rounded-xl bg-[#1E1B18] border border-[#38322D] p-1 flex items-center justify-center shrink-0">
